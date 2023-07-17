@@ -1,6 +1,6 @@
 # Welcome to the SurfaceSciencePython wiki!
 
-This wiki includes a basic overview of National Instruments DAQmx and the Python package [nidaqmx](https://nidaqmx-python.readthedocs.io/en/latest/).
+This wiki includes a basic overview of National Instruments DAQmx and the Python package [nidaqmx](https://nidaqmx-python.readthedocs.io/en/latest/) in this project.
 
 ## An overview of data acquisition (DAQ) systems
 The general, basic usage of a DAQ:
@@ -24,5 +24,6 @@ Tasks are how you tell National Instruments DAQs what you want them to do. They 
 The first step in usage of tasks is to create a task. This lets the DAQ know that you are expecting it to do something with this channel and to provide the program with a name for this task when you ask it to do something. Multiple tasks can be created at once, using syntax that can be found in the python code for this project. After the creation of one or multiple tasks, the tasks can then be called upon to (depending on the channel type) read or write voltages. This is done with `taskName.read()` or `taskName.write(voltage)`.
 Side note, after a task has been executed, it should be closed to prevent expanding memory upon subsequent creations of the same task if the task is created in a loop. However, I found this to be, potentially as a result of how the code was written, automatically handled, but it is good practice for anyone creating their own program. 
 
-In the program, the code creates two task at once since creating one task following another closes the previously created task, at least with Python and nidaqmx, it does. These two tasks include one for outputting a voltage and one for reading a voltage. The channels used are ao0 and ai0. The program then writes to the ao0 channel, setting it to the voltage calculated for a corresponding eV value. It then reads the voltage from ai0 as the corresponding amplitude at that eV value. It steps through every value until it reaches the stop value.
-This, and most of the code, was done as function calls to best condense the code, improve readability, and emulate the behavior of the LabView program.
+In the program, the code creates two task at once since creating one task following another closes the previously created task, at least with Python and nidaqmx, I found it does. These two tasks include one for outputting a voltage and one for reading a voltage. The channels used are ao0 and ai0. The program then writes to the ao0 channel, setting it to the voltage calculated for a corresponding eV value. It then reads the voltage from ai0 as the corresponding amplitude at that eV value. It steps through every value until it reaches the stop value. 
+
+The program then calls the graphing function to display the resulting dataset and saves the data as a .csv file so that it can be further analyzed. 
